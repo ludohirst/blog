@@ -3,9 +3,6 @@ title = "Worked Example of OpenAI's Unit Distance Construction"
 date = "2026-10-31T08:48:52Z"
 draft = false
 
-#
-# worked example or openai's unit distance construction on a single fixed example
-#
 # description = "worked example or openai's unit distance construction on a single fixed example"
 
 tags = ["unit distance",]

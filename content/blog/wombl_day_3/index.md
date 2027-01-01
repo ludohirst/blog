@@ -3,12 +3,9 @@ title = "WOMBL 18 - day 3"
 date = "2026-07-01T16:53:59+01:00"
 draft = false
 
-#
-# personal blogpost about the wombl residential 2026
-#
 # description = "personal blogpost about the wombl residential 2026"
 
-tags = ["wombl18"]
+tags = ["WOMBL18"]
 +++
 
 We had only one talk on this our final day in  Ambleside. It was given by Leonardo Franchi on his [A strengthening of Chang's lemma](https://arxiv.org/abs/2605.07916). I think this was my favourite talk of the weekend-- it was a very neat result and well motivated.

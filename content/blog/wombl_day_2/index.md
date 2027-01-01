@@ -1,14 +1,11 @@
 +++
 title = "WOMBL 18 - day 2"
 date = "2026-06-27T23:55:44+01:00"
-darft = false
+draft = false
 
-#
-# personal blogpost about the wombl residential 2026
-#
 # description = "personal blogpost about the wombl residential 2026"
 
-tags = ["wombl18"]
+tags = ["WOMBL18"]
 +++
 
 This is our only full day so there is quite a lot to get though. We had three talks before lunch: the first by Akshat Mudgal precenting [A structure theorem for sets with doubling $4 + \delta$](https://arxiv.org/abs/2604.25893), immediately followed by Davi Castro Silva with [An algorithmic Polynomial Freiman-Ruzsa theorem](https://arxiv.org/abs/2604.04547), then the extremely exciting [The sum-product conjecture is false for real numbers](https://arxiv.org/abs/2605.28781) given by Thomas Bloom.

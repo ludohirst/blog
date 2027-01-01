@@ -2,9 +2,6 @@
 title = "About Early Biography"
 date = "2026-08-26T10:32:55+01:00"
 
-#
-# description is optional
-#
 # description = "A mild rant about some people's preoccupation with the childhoods with famous people and childhood in general"
 
 tags = ["not maths",]

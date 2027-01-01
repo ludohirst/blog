@@ -7,10 +7,9 @@ theme = "hugo-bearblog"
 [params]
   hideMadeWithLine = true
 
-[markup]
-  [markup.goldmark]
-    [renderer.unsafe]
-      enable = true
-      [markup.goldmark.extensions.passthrough.delimiters]
-        block = [['\[', '\]'], ['$$', '$$']]
-        inline = [['\(', '\)'], ['$', '$']]
+[markup.goldmark.extensions.passthrough]
+  enable = true
+
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)'], ['$', '$']]

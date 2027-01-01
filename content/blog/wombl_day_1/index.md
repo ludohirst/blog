@@ -1,14 +1,11 @@
 +++
 title = "WOMBL 18 - day 1"
 date = "2026-06-26T23:30:00+01:00"
-darft = false
+draft = false
 
-#
-# personal blogpost about the wombl residential 2026
-#
 # description = "personal blogpost about the wombl residential 2026"
 
-tags = ['WOMBL18']
+tags = ["WOMBL18"]
 +++
 
 This year's [WOMBL](https://www.juliawolf.org/seminars/wombl18.shtml) is in Ambleside. We got underway today with some introductory activities.
