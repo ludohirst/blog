@@ -2,51 +2,59 @@ name: Deploy Hugo site to Pages
 
 on:
   push:
-    branches:
-      - master
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: true
+  group: blog-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          submodules: recursive
+          submodules: true
+          persist-credentials: false
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: '0.172.4'
-          extended: true
+      - name: Install Hugo
+        working-directory: ${{ runner.temp }}
+        env:
+          VERSION: 0.172.4
+          SHA256: e7a5c3373338eea0dad89f13a612ea2885cf60b25d72f33ce772f4a6f9a82a14
+        run: |
+          curl -fsSL --retry 3 "https://github.com/gohugoio/hugo/releases/download/v${VERSION}/hugo_${VERSION}_linux-amd64.tar.gz" -o hugo.tar.gz
+          echo "$SHA256  hugo.tar.gz" | sha256sum -c -
+          tar -xzf hugo.tar.gz hugo
 
       - name: Build with Hugo
-        run: hugo --minify
+        run: '"$RUNNER_TEMP/hugo" --minify'
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - if: &publish >-
+          github.ref == 'refs/heads/master' &&
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: ./public
+          path: public
 
   deploy:
+    needs: build
+    if: *publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
