@@ -3,7 +3,7 @@ title = "WOMBL 18 - day 2"
 date = "2026-06-27T23:55:44+01:00"
 draft = false
 
-# description = "personal blogpost about the wombl residential 2026"
+summary = "The second day of WOMBL 18, with talks by Akshat Mudgal, Davi Castro Silva and Thomas Bloom."
 
 tags = ["WOMBL18"]
 +++

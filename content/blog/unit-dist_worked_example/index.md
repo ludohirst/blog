@@ -3,7 +3,7 @@ title = "Worked Example of OpenAI's Unit Distance Construction"
 date = "2026-10-31T08:48:52Z"
 draft = false
 
-# description = "worked example or openai's unit distance construction on a single fixed example"
+summary = "A worked example of OpenAI’s unit distance construction over the Gaussian rationals."
 
 tags = ["unit distance",]
 +++
