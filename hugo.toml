@@ -1,7 +1,6 @@
 baseURL = 'https://ludohirst.me/'
 locale = 'en-gb'
 title = 'maths blog'
-author = "Ludo Hirst"
 theme = "hugo-bearblog"
 
 [params]
