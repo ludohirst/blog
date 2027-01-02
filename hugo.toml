@@ -7,6 +7,21 @@ theme = "hugo-bearblog"
 [params]
   hideMadeWithLine = true
 
+[[menus.main]]
+  name = "Home"
+  url = "/"
+  weight = 1
+
+[[menus.main]]
+  name = "Talks"
+  url = "/talks/"
+  weight = 2
+
+[[menus.main]]
+  name = "RSS"
+  url = "/blog/index.xml"
+  weight = 3
+
 [markup.goldmark.extensions.passthrough]
   enable = true
 
